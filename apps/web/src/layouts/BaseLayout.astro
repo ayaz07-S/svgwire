@@ -1,0 +1,108 @@
+---
+import '../styles/app.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  image?: string;
+}
+
+const { title, description, canonical, image = '/og-image.png' } = Astro.props;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
+const ogImageUrl = new URL(image, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0f0d" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- OG -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SVGWire" />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Favicon: two variants so it responds to the app's own theme toggle -->
+    <link id="favicon" rel="icon" type="image/svg+xml" href="/favicon-light.svg" />
+
+    <script is:inline>
+      let theme = 'dark';
+      try { if(localStorage.getItem('theme') === 'light') theme = 'light' } catch {}
+
+
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+
+      // Sync favicon to the resolved app theme (not the OS theme).
+      // The favicon element is already in the DOM by this point.
+      const faviconEl = document.getElementById('favicon');
+      if (faviconEl) {
+        faviconEl.setAttribute('href', theme === 'dark' ? '/favicon-dark.svg' : '/favicon-light.svg');
+      }
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://svgwire.com/#website",
+          "url": "https://svgwire.com/",
+          "name": "SVGWire",
+          "description": "Convert raw SVG code into production-ready React, Vue 3, Svelte 5, and React Native components instantly."
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://svgwire.com/#webapp",
+          "name": "SVGWire",
+          "url": "https://svgwire.com/",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript and a modern web browser with DOMParser support",
+          "featureList": [
+            "Interactive terminal walkthroughs and local SVG demo exports",
+            "SVG to React JSX/TSX component conversion",
+            "SVG to Vue 3 Single File Component conversion",
+            "SVG to Svelte 5 runes component conversion",
+            "SVG to React Native react-native-svg conversion",
+            "Tailwind CSS preset with currentColor and responsive dimension stripping",
+            "Batch folder conversion with parallel browser processing and ZIP bundling",
+            "SVG sprite sheet compilation with type-safe TypeScript unions"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      ]
+    })} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas-soft text-ink font-sans transition-colors duration-200">
+    <Nav />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

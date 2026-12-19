@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="About SVGWire" description="How SVGWire helps developers show what a command does and share a working example.">
+  <article class="wrap workspace wire">
+    <small>About SVGWire</small>
+    <h1>Show what happens after Enter.</h1>
+    <p class="intro">A command tells someone what to type. A short demo shows what to expect. SVGWire helps developers put both in a README.</p>
+    <div class="duo">
+      <img src="/og-image.png" width="1200" height="630" alt="SVGWire’s three-layer circuit illustration" />
+      <div>
+        <p>Use <a href="/studio">Studio</a> to turn a transcript into an SVG. Try the <a href="/playground">Playground</a> to see a branching walkthrough, or explore <a href="/autopilot">Autopilot</a> to see how a changed command affects an example.</p>
+        <p>Studio edits text locally. Public README imports contact GitHub. The Playground is a simulation and Autopilot shows recorded test runs.</p>
+        <div class="actions"><a class="primary" href="/docs#examples">Explore examples ↗</a><a class="secondary" href="/contact">Contact us</a></div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+<style>.duo {margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line);}</style>

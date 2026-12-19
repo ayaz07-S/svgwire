@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { truncatePath, truncateNumberStrings } from '../src/lib/engine/precision.ts';
+import { truncatePath, truncateNumberStrings } from '@svgwire/converters/engine/precision';
 
 test('Precision Truncation - truncateNumberStrings', () => {
   assert.strictEqual(truncateNumberStrings('10.1234 20.9876', 2), '10.12 20.99');

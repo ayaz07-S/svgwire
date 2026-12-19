@@ -1,0 +1,16 @@
+{
+  "name": "@svgwire/ui",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./Brand": "./src/Brand.tsx",
+    "./ThemeToggle": "./src/ThemeToggle.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19"
+  }
+}

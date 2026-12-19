@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Playground } from '../components/wire/Experience';
+---
+<BaseLayout title="Playground — SVGWire" description="Choose a path in this interactive Quickstart. This simulation runs entirely in your browser.">
+ <div class="wrap workspace wire">
+  <small>SVGWire / Playground</small>
+  <h1>Explore a sample database.</h1>
+  <p class="intro">Choose a path in this interactive Quickstart. This simulation runs entirely in your browser.</p>
+  <Playground client:load />
+ </div>
+</BaseLayout>

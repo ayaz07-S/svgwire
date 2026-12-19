@@ -1,0 +1,604 @@
+.wrap {
+  width: min(1280px, 90%);
+  margin-inline: auto;
+}
+.wire-header {
+  position: relative;
+  z-index: 4;
+  border-bottom: 1px solid var(--color-hairline);
+  background: var(--color-canvas-soft);
+}
+.bar,
+.brand,
+.tools,
+.bar nav,
+.actions,
+.spread,
+.repo,
+.readout,
+.step {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 76px;
+  gap: 3vw;
+}
+.brand {
+  gap: 9px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  font-size: 24px;
+}
+.brand svg,
+.wire a,
+.wire small,
+.good,
+.bar nav [aria-current],
+.bar a:hover,
+.wire .plain:hover {
+  color: var(--color-link);
+}
+.bar .brand path {
+  animation: draw 0.9s ease-out;
+}
+@keyframes draw {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  to {
+    stroke-dasharray: 1 0;
+  }
+}
+.tools {
+  margin-left: auto;
+  gap: 22px;
+}
+.bar nav {
+  gap: clamp(14px, 1.8vw, 30px);
+}
+.bar nav,
+.tools {
+  font-size: 15px;
+  color: var(--color-body);
+}
+#menu-control {
+  display: none;
+}
+#theme-toggle {
+  width: 36px;
+  height: 36px;
+  color: var(--color-ink);
+  border-radius: 4px;
+}
+.wire {
+  --line: var(--color-hairline);
+  --accent: var(--color-link);
+  --plate: var(--color-canvas);
+  --sub: var(--color-mute);
+}
+.wire :is(h1, h2) {
+  color: var(--color-ink);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  line-height: 1.06;
+}
+.wire h1 {
+  font-size: clamp(48px, 5.5vw, 84px);
+}
+.wire h2,
+.workspace h1 {
+  font-size: clamp(36px, 4vw, 60px);
+  margin-block: 15px 24px;
+}
+.wire p {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 58ch;
+  color: var(--sub);
+  margin-bottom: 24px;
+}
+.wire p:empty {
+  display: none;
+}
+.wire a,
+.wire button,
+.wire input,
+.wire select,
+.wire textarea,
+.bar a {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+button:enabled {
+  cursor: pointer;
+}
+.wire button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.wire :is(input, textarea, select) {
+  border: 1px solid var(--line);
+  background: var(--plate);
+  color: var(--color-ink);
+  border-radius: 3px;
+  padding: 10px;
+  min-width: 0;
+  width: 100%;
+  font: 14px var(--font-mono);
+  accent-color: var(--accent);
+}
+.wire ::placeholder {
+  color: var(--sub);
+}
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+.wire small,
+.wire code,
+.wire pre,
+.sequence,
+.repo button {
+  font-family: var(--font-mono);
+}
+.wire small {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.wire a:hover {
+  color: var(--color-link-deep);
+}
+.wire [role='alert'],
+.bad {
+  color: var(--color-error);
+}
+.wire button svg,
+.actions svg {
+  width: 17px;
+  height: 17px;
+}
+.actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wire :is(.primary, .secondary, .plain),
+.repo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 500;
+  font-size: 15px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--color-hairline-strong);
+  color: var(--color-ink);
+}
+.wire .plain {
+  padding: 6px 0;
+  font-size: 14px;
+  border: 0;
+  color: var(--sub);
+}
+.wire .primary,
+.wire .secondary[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-on-primary);
+}
+.wire .primary:hover {
+  background: var(--color-link-deep);
+  color: var(--color-on-primary);
+}
+.wire .secondary:hover,
+.repo button:hover,
+.step button:hover,
+.readout button:hover {
+  background: var(--color-canvas-soft-2);
+  color: var(--accent);
+}
+.hero,
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 6%;
+}
+.hero {
+  padding-block: clamp(54px, 6.5vw, 106px);
+  gap: 4%;
+  grid-template-columns: 0.98fr 1.02fr;
+}
+.pitch h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.pitch p {
+  font-size: clamp(18px, 1.55vw, 23px);
+  max-width: 42ch;
+  margin: 28px 0 34px;
+}
+.pitch .actions a {
+  padding: 13px 20px;
+  font-size: 16px;
+}
+.repo {
+  background: var(--plate);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 4px;
+}
+.pitch .repo {
+  margin-top: 28px;
+  max-width: 500px;
+}
+.repo input {
+  border: 0;
+  font-size: 13px;
+  flex: 1;
+}
+.repo button {
+  font-size: 12px;
+  color: var(--accent);
+  border: 0;
+  min-height: 38px;
+  padding: 9px;
+  gap: 6px;
+}
+.machine {
+  min-width: 0;
+  position: relative;
+  --plate: var(--color-canvas-soft);
+}
+.sequence {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+}
+.sequence button {
+  position: relative;
+  flex: 1;
+  font-size: 13px;
+  color: var(--sub);
+  padding: 12px 0;
+}
+.sequence [aria-pressed='true'],
+.sequence button:hover {
+  color: var(--accent);
+  background: var(--color-link-bg-soft);
+}
+.sequence [aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  border-bottom: 2px solid var(--accent);
+}
+.circuit {
+  width: 100%;
+  display: block;
+  color: var(--accent);
+}
+.plate {
+  color: var(--color-hairline-strong);
+  transition:
+    color 0.7s,
+    transform 0.7s;
+}
+.plate.active {
+  color: var(--accent);
+  transform: translateY(-5px);
+}
+.flow,
+.via {
+  stroke-dasharray: 4 6;
+  animation: signal 2s linear infinite;
+}
+.flow {
+  stroke-dasharray: 14 240;
+  stroke-width: 2;
+  animation-duration: 3s;
+}
+@keyframes signal {
+  to {
+    stroke-dashoffset: -260;
+  }
+}
+.machine:not(.running) * {
+  animation-play-state: paused;
+}
+.readout {
+  gap: 8px;
+  border-block: 1px solid var(--line);
+  padding: 14px 10px;
+  font: 14px/1.7 var(--font-mono);
+}
+.readout code,
+.readout span {
+  display: block;
+}
+.readout small {
+  font-size: 10px;
+  color: var(--sub);
+}
+.readout span {
+  color: var(--accent);
+}
+.readout code:before {
+  content: '› ';
+  color: var(--sub);
+}
+.running .readout code {
+  animation: typing 1.1s steps(28, end);
+}
+@keyframes typing {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.readout button {
+  padding: 10px;
+  border: 1px solid var(--line);
+  color: var(--sub);
+}
+.readout button:first-of-type {
+  margin-left: auto;
+}
+.band {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(50px, 6vw, 90px);
+}
+.band:nth-child(even) {
+  background: var(--color-canvas);
+}
+.spread {
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.workspace {
+  padding-block: 64px 100px;
+}
+.workspace .intro {
+  max-width: 68ch;
+}
+.workspace .experience,
+.importer {
+  max-width: 860px;
+}
+.importer {
+  margin: 30px 0;
+  overflow-wrap: anywhere;
+}
+.importer textarea {
+  min-height: 108px;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+.wire .hint,
+.wire [role='status'] {
+  font-size: 14px;
+  margin: 12px 0;
+  color: var(--sub);
+}
+.example {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.example pre {
+  white-space: pre-wrap;
+  margin: 12px 0;
+}
+.studio {
+  align-items: start;
+  gap: 4%;
+  padding-top: 30px;
+}
+.step {
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.step select {
+  width: 118px;
+}
+.step input {
+  flex: 1;
+}
+.step button {
+  color: var(--sub);
+  padding: 6px;
+}
+.settings {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.settings label {
+  min-width: 0;
+}
+.settings :is(select, input) {
+  margin-top: 7px;
+  display: block;
+  height: 41px;
+}
+.viewer {
+  background: #101b16;
+  max-height: 60vh;
+  overflow: auto;
+}
+.viewer svg {
+  width: 100%;
+  height: auto;
+  min-width: 490px;
+}
+.logs {
+  padding: clamp(18px, 2.3vw, 34px);
+  background: var(--color-canvas-soft);
+  border: 1px solid var(--line);
+  font: 15px/1.7 var(--font-mono);
+  margin-block: 18px;
+}
+.logs div {
+  margin-bottom: 18px;
+}
+.logs code,
+.logs span {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.logs p {
+  font: 16px/1.55 var(--font-sans);
+  margin: 18px 0 0;
+}
+.logs small {
+  display: block;
+  margin-bottom: 22px;
+}
+.experience .secondary {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.wire :is(.actions, .timeline, .experience, .studio > div) {
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .bar {
+    gap: 20px;
+  }
+  .tools {
+    gap: 14px;
+  }
+  .bar nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .hero,
+  .duo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .machine,
+  .pitch {
+    width: min(100%, 660px);
+    margin: auto;
+  }
+  .pitch h1 {
+    font-size: clamp(48px, 8vw, 70px);
+  }
+  .duo {
+    gap: 20px;
+  }
+}
+@media (max-width: 960px) {
+  .bar {
+    height: 64px;
+  }
+  .bar nav {
+    display: none;
+  }
+  #menu-control {
+    display: block;
+    min-width: 52px;
+    min-height: 44px;
+  }
+  .bar nav.expanded {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--color-canvas);
+    gap: 0;
+    border-block: 1px solid var(--color-hairline);
+    padding: 10px 5%;
+  }
+  .bar nav a {
+    padding: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .tools .external {
+    display: none;
+  }
+  .pitch h1 {
+    font-size: clamp(40px, 11.9vw, 62px);
+  }
+  .pitch p {
+    margin: 20px 0 25px;
+  }
+  .hero {
+    padding: 42px 0;
+  }
+  .pitch .actions a {
+    font-size: 14px;
+    padding: 10px;
+    gap: 6px;
+  }
+  .repo input,
+  .repo button,
+  .sequence button {
+    font-size: 11px;
+  }
+  .repo button {
+    padding: 6px;
+    gap: 3px;
+  }
+  .readout {
+    font-size: 12px;
+    padding-inline: 0;
+  }
+  .step select {
+    width: 90px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  .step button {
+    padding: 4px;
+  }
+  .settings {
+    grid-template-columns: 1fr 1fr;
+  }
+  .settings label:first-child {
+    grid-column: 1/-1;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, 36px);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .step select {
+    width: 120px;
+  }
+  .step input {
+    grid-row: 2;
+    grid-column: 1/-1;
+    font-size: 14px;
+    padding: 9px;
+  }
+  .step button {
+    padding: 8px;
+  }
+  .wire .actions {
+    gap: 9px;
+  }
+  .workspace {
+    padding-block: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire *,
+  .wire-header * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

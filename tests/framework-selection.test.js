@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 test('Batch page renders framework buttons (not links)', async () => {
-  const html = fs.readFileSync(path.join(process.cwd(), 'dist', 'batch', 'index.html'), 'utf-8');
+  const html = fs.readFileSync(path.join(process.cwd(), 'apps/web/dist', 'batch', 'index.html'), 'utf-8');
   const dom = new JSDOM(html);
   const doc = dom.window.document;
 
@@ -25,7 +25,7 @@ test('Batch page renders framework buttons (not links)', async () => {
 });
 
 test('Sprite page renders framework buttons (not links)', async () => {
-  const html = fs.readFileSync(path.join(process.cwd(), 'dist', 'sprite', 'index.html'), 'utf-8');
+  const html = fs.readFileSync(path.join(process.cwd(), 'apps/web/dist', 'sprite', 'index.html'), 'utf-8');
   const dom = new JSDOM(html);
   const doc = dom.window.document;
 
@@ -38,12 +38,20 @@ test('Sprite page renders framework buttons (not links)', async () => {
 });
 
 test('Single file page uses navigation links', async () => {
-  const html = fs.readFileSync(path.join(process.cwd(), 'dist', 'index.html'), 'utf-8');
+  const html = fs.readFileSync(path.join(process.cwd(), 'apps/web/dist', 'index.html'), 'utf-8');
   const dom = new JSDOM(html);
   const doc = dom.window.document;
 
   const nav = doc.querySelector('nav[aria-label="Framework selector"]');
-  assert.ok(nav, 'Framework selector nav should exist');
+  assert.equal(nav, null);
+  assert.equal(doc.querySelector('astro-island[component-export="Converter"]'), null);
+  assert.ok(doc.querySelector('#site-menu a[href="/svg-to-react"]'));
+});
+
+test('Single file page uses navigation links', () => {
+  const html = fs.readFileSync(path.join(process.cwd(), 'apps/web/dist', 'svg-to-react', 'index.html'), 'utf-8');
+  const doc = new JSDOM(html).window.document;
+  assert.ok(doc.querySelector('nav[aria-label="Framework selector"] a[href="/svg-to-vue"]'));
 
   // In single mode, frameworks should be navigation links
   assert.ok(html.includes('single'), 'Should have single mode');
@@ -60,7 +68,7 @@ test('All framework pages have correct SEO routes', async () => {
   ];
 
   for (const route of routes) {
-    const htmlPath = path.join(process.cwd(), 'dist', route, 'index.html');
+    const htmlPath = path.join(process.cwd(), 'apps/web/dist', route, 'index.html');
     assert.ok(fs.existsSync(htmlPath), `Route /${route} should exist`);
 
     const html = fs.readFileSync(htmlPath, 'utf-8');
@@ -69,6 +77,6 @@ test('All framework pages have correct SEO routes', async () => {
 });
 
 test('Batch and Sprite routes exist', () => {
-  assert.ok(fs.existsSync(path.join(process.cwd(), 'dist', 'batch', 'index.html')), '/batch route exists');
-  assert.ok(fs.existsSync(path.join(process.cwd(), 'dist', 'sprite', 'index.html')), '/sprite route exists');
+  assert.ok(fs.existsSync(path.join(process.cwd(), 'apps/web/dist', 'batch', 'index.html')), '/batch route exists');
+  assert.ok(fs.existsSync(path.join(process.cwd(), 'apps/web/dist', 'sprite', 'index.html')), '/sprite route exists');
 });

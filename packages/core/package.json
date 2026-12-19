@@ -1,0 +1,11 @@
+{
+  "name": "@svgwire/core",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./design": "./src/design.ts",
+    "./examples": "./src/examples.ts",
+    "./scene": "./src/scene.ts"
+  }
+}

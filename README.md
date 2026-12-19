@@ -1,6 +1,27 @@
 # SVGWire
 
-Turn SVG assets into production-ready React, Vue, Svelte, React Native, and Tailwind code.
+Build animated terminal demos from a public README, explore simulated developer onboarding and convert SVG assets into framework components.
+
+## Interactive tools
+
+- **/studio** edits local projects with a scrubber, themes and annotations. Export SVG, PNG, GIF, HTML, JSON or browser-supported WebM and MP4. Copy Markdown or an HTML image tag for SVG files. Drafts are saved in local storage. Do not paste secrets into the editor.
+- **/check** finds shell examples and optionally checks relative paths against a public GitHub file list.
+- **/playground** runs a scripted tutorial. The browser never executes imported shell commands.
+- **/autopilot** replays local checks. Hosted monitoring and automated pull requests are future work.
+- **/svg-to-react** opens the original converter.
+
+### ExampleDB fixture
+
+![Read a sample record](./fixtures/demo.svg)
+
+These commands describe a fictional CLI implemented in the local test fixture. Run `pnpm rehearse` to exercise it without installing ExampleDB.
+
+<!-- svgwire:quickstart id="first-record" -->
+```bash
+exampledb init --sample
+exampledb get sample-001
+```
+<!-- /svgwire:quickstart -->
 
 Live Demo → [https://svgwire.com](https://svgwire.com)
 
@@ -64,42 +85,52 @@ SVGWire is built with:
 
 ## Local Development
 
+Run commands from the repository root with Node 24 and pnpm 10.28.2. With Corepack installed, run `corepack enable` once.
+
 Commands for developing locally:
 
 | Command           | Action                                        |
 | ----------------- | --------------------------------------------- |
-| `npm install`     | Installs dependencies                         |
-| `npm run dev`     | Starts the development server                 |
-| `npm run build`   | Builds the production static site             |
-| `npm run preview` | Previews the production build locally         |
-| `npm run test`    | Runs the local Node.js test suite             |
-| `npm run deploy`  | Builds and deploys to Cloudflare Workers      |
+| `pnpm install`     | Installs dependencies                         |
+| `pnpm dev`     | Starts the development server                 |
+| `pnpm build`   | Builds the production static site             |
+| `pnpm preview` | Previews the production build locally         |
+| `pnpm test`    | After building, runs the local Node.js test suite             |
+| `pnpm run deploy`  | Builds and deploys to Cloudflare Workers      |
 
 ## Project Structure
 
 ```text
-src/
-  components/  # React components (Interactive islands) and Astro components
-  layouts/     # Base layouts
-  lib/         # Conversion engine, parsing logic, and templates
-  pages/       # Astro pages (Framework routes, Batch, Sprite, FAQ)
-  styles/      # Global CSS and Tailwind directives
+apps/web/              Astro site, routes, public assets and styles
+packages/core/         Project schema, validation, themes and examples
+packages/renderer/     Terminal layout, SVG and media exports
+packages/studio/       React editor, player and import controls
+packages/github/       README parsing and repository access
+packages/launch-kit/   Asset generation and ZIP export
+packages/converters/   SVG parsing, optimization and framework templates
+packages/ui/           Shared brand and theme controls
+fixtures/              Local example CLI
+scripts/               Browser checks and example rehearsal
+tests/                 Unit and built-site tests
 ```
 
+The private workspace packages export TypeScript source. Astro bundles them with the website. Use the declared @svgwire package exports for imports across packages. Run `pnpm check` for type checks across the app and packages.
+
 ## Testing
+
+Run `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm test` and `pnpm rehearse`. The browser suite (`node scripts/browser-check.mjs`) uses an installed Edge browser or the channel selected by BROWSER_CHANNEL. It serves the built files via request interception and mocks GitHub. Rebuild after changing the sample. Refresh the approved local example with `pnpm rehearse --refresh` and review the resulting diff.
 
 Tests run via the native Node.js test runner (`node:test`). The test suite covers the parsing engine behavior, ID scrambling, coordinate truncation, and framework conversion outputs.
 
 ## Deployment
 
-SVGWire is deployed using Cloudflare Workers. Static assets are served from the Cloudflare edge, while the converter logic remains entirely in the browser. 
+Use the repository root for Cloudflare builds. Run `pnpm build` and serve `apps/web/dist`. The root Wrangler config points to this directory. Run `pnpm run deploy` only when ready to publish. Static assets are served from the Cloudflare edge, while the converter logic remains entirely in the browser. 
 Production domain: https://svgwire.com
 
 ## Roadmap
 
 The following features are **planned** or represent future directions for the project:
 
-- Shared conversion core package
 - SVGWire CLI
 - Project configuration
 - Watch mode
@@ -111,9 +142,9 @@ The following features are **planned** or represent future directions for the pr
 ## Contributing
 
 1. Fork and clone the repository.
-2. Run `npm install` to install dependencies.
-3. Start the dev server with `npm run dev`.
-4. Make your changes and ensure `npm run test` passes.
+2. Run `pnpm install` to install dependencies.
+3. Start the dev server with `pnpm dev`.
+4. Make your changes and ensure `pnpm build && pnpm test` passes.
 5. Submit a pull request.
 
 *(Note: No license information is currently specified in the repository.)*
@@ -128,3 +159,7 @@ The following features are **planned** or represent future directions for the pr
 - [SVG to Tailwind React](https://svgwire.com/svg-to-tailwind-react)
 - [Batch Mode](https://svgwire.com/batch)
 - [Sprite Mode](https://svgwire.com/sprite)
+
+## Launch Kit
+
+Open /launch-kit to review assets from a public GitHub repository, a chosen revision or pasted Markdown. Choose examples, adjust project branding, edit a demo in Studio and approve selected files for ZIP export. The archive includes editable sources, a revision manifest and embedding instructions. Commands are never executed.

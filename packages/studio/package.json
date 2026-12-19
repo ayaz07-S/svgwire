@@ -1,0 +1,25 @@
+{
+  "name": "@svgwire/studio",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./Editor": "./src/Editor.tsx",
+    "./Export": "./src/Export.tsx",
+    "./Importer": "./src/Importer.tsx",
+    "./Looks": "./src/Looks.tsx",
+    "./Player": "./src/Player.tsx"
+  },
+  "dependencies": {
+    "@svgwire/core": "workspace:*",
+    "@svgwire/github": "workspace:*",
+    "@svgwire/renderer": "workspace:*",
+    "lucide-react": "^1.34.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19"
+  }
+}

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { examples } from '@svgwire/core/examples';
+import { render } from '@svgwire/renderer/scene';
+---
+<BaseLayout title="Studio guide and examples — SVGWire" description="Create your first SVG terminal demo, edit sample commands and embed the result in a README.">
+  <article class="wrap workspace wire">
+    <small>Documentation / Studio</small>
+    <h1>Put a terminal demo in your README.</h1>
+    <p class="intro">Start with a <a href="#examples">scripted example</a>, a terminal transcript or a public repository. You can edit and export without an account.</p>
+    <ol class="steps">
+      <li>
+        <h2>Choose a command</h2>
+        <p>In <a href="/studio">Studio</a>, select <strong>Import</strong>, enter a public GitHub URL and select <strong>Import README</strong>. Choose <strong>Use example</strong> on a shell block. For private projects, paste text instead.</p>
+        <p>For transcripts, prefix commands with <code>$ </code> and put each output on a new line. Choose <strong>Use as transcript</strong>.</p>
+      </li>
+      <li>
+        <h2>Review the playback</h2>
+        <p>Drag the grip to reorder steps. Press Enter to insert the next line, or use the three dots to duplicate or remove a step. Pick a theme under <strong>Appearance</strong> and set the speed under <strong>Timing</strong>. Studio plays the text you provide without running it. Remove credentials and private paths before sharing.</p>
+      </li>
+      <li>
+        <h2>Save and embed</h2>
+        <p>Select <strong>Export</strong> and download the animated or static SVG. Save <code>demo.svg</code> beside your README, then use <strong>Copy Markdown</strong> and paste the snippet into that file. Commit both files together.</p>
+        <p>For a matching set of graphics, open <a href="/launch-kit">Launch Kit</a>, enter a public repository or paste a README, and review each selected file. Use Edit in Studio to refine timing and export video. Apply changes to return to your kit.</p>
+        <p>Studio saves projects in this browser. To keep a backup, export Project JSON. Choose <strong>Import</strong> and open the saved file to resume.</p>
+      </li>
+    </ol>
+    <section id="examples">
+      <small>Examples</small>
+      <h2>Choose a starting point.</h2>
+      <p>These scenes use sample output. Open one to change the commands and replay the animation.</p>
+      <div class="gallery">
+        {examples.map(({id,scene}) => (
+          <a href={'/studio?example=' + id}>
+            <img src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(render(scene,false))} alt={scene.lines[0].text} />
+            {scene.title} ↗
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+<style>
+  .steps {counter-reset: step; margin-block: 48px;}
+  .steps li {border-top: 1px solid var(--line); padding-block: 24px; display: grid; grid-template-columns: 34% 1fr; gap: 12px 32px;}
+  .steps h2 {font-size: clamp(23px,2vw,32px); letter-spacing: -.035em; margin: 0;}
+  .steps h2::before {counter-increment: step; content: '0' counter(step) ' / '; font: 14px var(--font-mono); color: var(--accent);}
+  .steps p {grid-column: 2; margin: 0;}
+  .steps code {color: var(--color-ink);}
+  #examples {scroll-margin-top: 32px;}
+  .gallery {display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;}
+  .gallery img {width: 100%; aspect-ratio: 760 / 210; object-fit: contain; background: var(--color-canvas); margin-bottom: 14px; border: 1px solid var(--line);}
+  .gallery a:hover img {border-color: var(--accent);}
+  @media(max-width: 800px) {
+    .steps li,.gallery {display: block;}
+    .steps h2,.steps p {margin-bottom: 14px;}
+    .gallery a {display: block; margin-bottom: 32px;}
+  }
+</style>

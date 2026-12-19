@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Autopilot } from '../components/wire/Experience';
+---
+<BaseLayout title="Autopilot — SVGWire" description="Compare three recorded runs of the same local fixture. Inspect the command, its result and what changes for the maintainer.">
+ <div class="wrap workspace wire">
+  <small>SVGWire / Autopilot</small>
+  <h1>Catch a broken Quickstart.</h1>
+  <p class="intro">Compare three recorded runs of the same local fixture. Inspect the command, its result and what changes for the maintainer.</p>
+  <Autopilot client:load />
+ </div>
+</BaseLayout>

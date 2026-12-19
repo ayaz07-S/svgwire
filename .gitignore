@@ -49,3 +49,10 @@ coverage/
 CLAUDE.md
 AGENTS.md
 PRD.md
+SVGWire_PRD_FINAL_*.md
+.taste-skill/
+
+.turbo/
+.claude/settings.local.json
+.pnpm-store/
+

@@ -1,0 +1,14 @@
+{
+  "name": "@svgwire/renderer",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./media": "./src/media.ts",
+    "./scene": "./src/scene.ts"
+  },
+  "dependencies": {
+    "@svgwire/core": "workspace:*",
+    "gifenc": "^1.0.3"
+  }
+}

@@ -1,38 +1,34 @@
 {
-  "name": "svgwire.com",
+  "name": "svgwire",
+  "private": true,
   "type": "module",
   "version": "0.0.1",
   "engines": {
     "node": ">=22.12.0"
   },
+  "packageManager": "pnpm@10.28.2",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
-    "astro": "astro",
-    "test": "node --experimental-strip-types --test \"tests/*.test.js\""
-  },
-  "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/react": "^6.0.4",
-    "@astrojs/sitemap": "^3.7.4",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.7",
-    "geist": "^1.7.2",
-    "jszip": "^3.10.1",
-    "lucide-react": "^1.34.0",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3"
-  },
-  "allowScripts": {
-    "esbuild": true
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "preview": "pnpm --filter @svgwire/web preview",
+    "astro": "pnpm --filter @svgwire/web astro",
+    "test": "node --experimental-strip-types --test \"tests/*.test.js\"",
+    "rehearse": "node --experimental-strip-types scripts/rehearse.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "deploy": "pnpm build && wrangler deploy"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
-    "wrangler": "^4.129.0"
+    "playwright-core": "^1.66.1",
+    "wrangler": "^4.129.0",
+    "turbo": "^2.7.0",
+    "@svgwire/core": "workspace:*",
+    "@svgwire/renderer": "workspace:*",
+    "@svgwire/converters": "workspace:*",
+    "@svgwire/github": "workspace:*",
+    "@svgwire/studio": "workspace:*",
+    "@svgwire/ui": "workspace:*",
+    "@svgwire/launch-kit": "workspace:*"
   }
 }

@@ -16,11 +16,11 @@ global.Blob = class Blob {
 };
 
 // === Direct imports (avoid chained .ts imports via precision) ===
-import { truncatePath, truncateNumberStrings } from '../src/lib/engine/precision.ts';
-import { transformAttrName, transformInnerHtml, transformForReactNative, RN_ELEMENT_MAP } from '../src/lib/engine/transformer.ts';
-import { optimizeSvg, removeDimensions, replaceWithCurrentColor, replaceColorsInHtml } from '../src/lib/engine/optimizer.ts';
-import { toPascalCase, sanitizeSpriteId, formatBytes, encodeSvgDataUri } from '../src/lib/utils.ts';
-import { FRAMEWORKS, getFrameworkById, getFrameworkBySlug, DEFAULT_FRAMEWORK } from '../src/lib/frameworks.ts';
+import { truncatePath, truncateNumberStrings } from '@svgwire/converters/engine/precision';
+import { transformAttrName, transformInnerHtml, transformForReactNative, RN_ELEMENT_MAP } from '@svgwire/converters/engine/transformer';
+import { optimizeSvg, removeDimensions, replaceWithCurrentColor, replaceColorsInHtml } from '@svgwire/converters/engine/optimizer';
+import { toPascalCase, sanitizeSpriteId, formatBytes, encodeSvgDataUri } from '@svgwire/converters/utils';
+import { FRAMEWORKS, getFrameworkById, getFrameworkBySlug, DEFAULT_FRAMEWORK } from '@svgwire/converters/frameworks';
 
 // ============================================================
 // 1. UTILITY FUNCTIONS
@@ -288,25 +288,25 @@ test('Precision - scientific notation', () => {
 let parseSvg, convert, generateReact, generateVue, generateSvelte, generateReactNative, generateSpriteWrapper;
 
 try {
-  const parserMod = await import('../src/lib/engine/parser.ts');
+  const parserMod = await import('@svgwire/converters/engine/parser');
   parseSvg = parserMod.parseSvg;
   
-  const templateMod = await import('../src/lib/templates/index.ts');
+  const templateMod = await import('@svgwire/converters/templates/index');
   convert = templateMod.convert;
 
-  const reactMod = await import('../src/lib/templates/react.ts');
+  const reactMod = await import('@svgwire/converters/templates/react');
   generateReact = reactMod.generateReact;
 
-  const vueMod = await import('../src/lib/templates/vue.ts');
+  const vueMod = await import('@svgwire/converters/templates/vue');
   generateVue = vueMod.generateVue;
 
-  const svelteMod = await import('../src/lib/templates/svelte.ts');
+  const svelteMod = await import('@svgwire/converters/templates/svelte');
   generateSvelte = svelteMod.generateSvelte;
 
-  const rnMod = await import('../src/lib/templates/react-native.ts');
+  const rnMod = await import('@svgwire/converters/templates/react-native');
   generateReactNative = rnMod.generateReactNative;
 
-  const spriteMod = await import('../src/lib/templates/sprite.ts');
+  const spriteMod = await import('@svgwire/converters/templates/sprite');
   generateSpriteWrapper = spriteMod.generateSpriteWrapper;
 } catch (e) {
   console.error('⚠️  Could not import parser/templates (expected if Node ESM resolution fails for extensionless .ts imports):', e.message);

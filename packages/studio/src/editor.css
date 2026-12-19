@@ -1,0 +1,639 @@
+.editor {
+  --line: var(--color-hairline);
+  --soft: var(--color-canvas-soft-2);
+  --surface: var(--color-canvas);
+  --muted: var(--color-mute);
+  --accent: var(--color-link);
+  width: min(1400px, 94%);
+  margin: 0 auto 64px;
+  font-size: 15px;
+  color: var(--color-body);
+}
+.editor .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.editor h1,
+.editor h2,
+.editor h3 {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.editor h1 {
+  font-size: 24px;
+  letter-spacing: -0.8px;
+}
+.editor h2 {
+  font-size: 18px;
+  letter-spacing: -0.45px;
+}
+.editor h3 {
+  font-size: 16px;
+}
+.editor p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.editor [role='alert'] {
+  color: var(--color-error);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.editor button:not(.wire *),
+.editor .tips a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 14px;
+  min-height: 36px;
+  min-width: 32px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  color: var(--color-body);
+  white-space: nowrap;
+}
+.editor button svg,
+.editor .tips svg,
+.grip svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.editor button:enabled:hover,
+.editor .tips a:hover {
+  background: var(--soft);
+  color: var(--color-ink);
+}
+.editor button:disabled {
+  opacity: 0.38;
+}
+.editor button.outline {
+  border: 1px solid var(--color-hairline-strong);
+  padding-inline: 14px;
+}
+.editor button.main {
+  background: var(--accent);
+  color: var(--color-on-primary);
+  padding-inline: 18px;
+}
+.editor button.main:hover {
+  background: var(--color-link-deep);
+  color: var(--color-on-primary);
+}
+.editor :is(input:not([type='range'], [type='checkbox']), select):not(.wire *) {
+  font-size: 15px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--color-canvas-soft);
+  color: var(--color-ink);
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.editor input:focus-visible,
+.editor select:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 0;
+}
+.editor input {
+  accent-color: var(--accent);
+}
+.editor input[type='range'] {
+  min-width: 0;
+  width: 100%;
+  cursor: pointer;
+  height: 20px;
+}
+.editor .projectbar {
+  min-height: 90px;
+  gap: 20px;
+}
+.editor .project-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+}
+.editor .project-name input:not([type]) {
+  font-size: 18px;
+  border-color: transparent;
+  background: none;
+  padding: 5px;
+}
+.editor .project-name input:hover {
+  border-color: var(--line);
+}
+.save {
+  font-size: 13px;
+  color: var(--muted);
+}
+.editor .toolsbar {
+  gap: 6px;
+}
+.editor .toolsbar .outline {
+  margin-inline: 6px;
+}
+.bench {
+  display: grid;
+  align-items: start;
+}
+.editor .controls,
+.editor .monitor {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+}
+.editor .monitor {
+  position: sticky;
+  top: 12px;
+}
+.editor .divider:not(.wire *) {
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  cursor: col-resize;
+  touch-action: none;
+  background: none;
+}
+.editor .divider svg {
+  width: 14px;
+  color: var(--muted);
+}
+.editor .tabs,
+.editor .player-head {
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  gap: 20px;
+}
+.editor .tabs button {
+  height: 100%;
+  border-radius: 0;
+  padding-inline: 0;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.editor button[aria-pressed='true'],
+.editor .link,
+.editor .script-title button {
+  color: var(--accent);
+}
+.editor .tabs button[aria-pressed='true'] {
+  color: var(--color-ink);
+  border-color: var(--accent);
+}
+.editor .script-title .link,
+.editor .tabs button:hover,
+.editor .link:hover {
+  background: transparent;
+}
+.script,
+.looks,
+.timing {
+  padding: 20px;
+}
+.editor .script-title {
+  gap: 0;
+}
+.script-title h2 {
+  margin-right: auto;
+}
+.editor .script-title button {
+  font-size: 13px;
+}
+.editor .link {
+  display: inline;
+  padding: 0;
+  min-height: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.script > p {
+  margin: 0 0 16px;
+}
+.line {
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding: 6px 0 12px;
+}
+.line.target {
+  box-shadow: inset 0 2px var(--accent);
+}
+.line .grip {
+  color: var(--muted);
+  cursor: grab;
+}
+.editor .line select:not(.wire *) {
+  width: auto;
+  background: transparent;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 2px;
+  margin-right: auto;
+}
+.editor .line option {
+  background: var(--surface);
+}
+.editor .line input:not([type]) {
+  font: 14px/1.5 var(--font-mono);
+}
+.editor .line button {
+  padding: 4px;
+  color: var(--muted);
+}
+.editor .line [aria-pressed='true'] {
+  color: var(--accent);
+}
+.editor .more {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  display: grid;
+  background: var(--surface);
+  border: 1px solid var(--color-hairline-strong);
+  padding: 6px;
+  z-index: 3;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px #0002;
+}
+.editor .more button {
+  justify-content: flex-start;
+  padding: 6px 14px;
+}
+.editor .add {
+  width: 100%;
+  margin-top: 6px;
+}
+.editor .player-head {
+  gap: 10px;
+}
+.player-head span {
+  margin-left: auto;
+  font: 12px var(--font-mono);
+  color: var(--muted);
+}
+.player.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 4vw;
+  overflow: auto;
+}
+body:has(.player.expanded) {
+  overflow: hidden;
+}
+.editor .stage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(300px, 43vh, 580px);
+  padding: clamp(16px, 3vw, 54px);
+  background-color: var(--color-canvas-soft);
+  background-image: radial-gradient(var(--line) 0.8px, transparent 1px);
+  background-size: 14px 14px;
+}
+.film {
+  width: 100%;
+  min-width: 0;
+  max-height: 55vh;
+  overflow: auto;
+}
+.film svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.expanded .film {
+  max-width: 1100px;
+  max-height: 68vh;
+}
+.editor .transport {
+  padding: 14px 16px;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+}
+.transport time {
+  font: 12px var(--font-mono);
+  color: var(--muted);
+}
+.transport input {
+  flex: 1;
+  margin-inline: 8px;
+}
+.segments {
+  display: flex;
+  padding: 0 24px 22px;
+  gap: 3px;
+  overflow: auto;
+}
+.editor .segments button {
+  background: var(--soft);
+  border-top: 2px solid var(--color-hairline-strong);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  min-height: 34px;
+  text-transform: capitalize;
+  flex-basis: 0;
+  min-width: max-content;
+  color: var(--muted);
+}
+.editor .segments button:hover,
+.editor .segments [data-current='true'] {
+  background: var(--color-link-bg-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.editor .tips {
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+}
+.editor .tips :is(a, button) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.editor .swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 12px 0 20px;
+}
+.editor .swatches button {
+  display: block;
+  font-size: 12px;
+  padding: 4px;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+}
+.editor .swatches span {
+  display: block;
+  font: 16px var(--font-mono);
+  padding-block: 8px;
+  margin-bottom: 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.editor .swatches b {
+  font-weight: 400;
+}
+.editor .swatches button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.editor .fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.editor label:not(.wire *) {
+  font-size: 14px;
+}
+.editor label:not(.row, .wire *) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.editor label.row {
+  margin-top: 16px;
+}
+.editor input[type='color'] {
+  height: 41px;
+}
+.editor input[type='file'] {
+  font-size: 12px;
+}
+.editor input::file-selector-button {
+  cursor: pointer;
+  margin-right: 10px;
+  color: var(--accent);
+}
+.timing {
+  display: grid;
+  gap: 20px;
+}
+.studio-dialog {
+  margin: auto;
+  width: min(620px, 94vw);
+  max-height: 88dvh;
+  background: var(--surface);
+  border: 1px solid var(--color-hairline-strong);
+  color: inherit;
+  border-radius: 8px;
+}
+.studio-dialog::backdrop {
+  background: #0009;
+}
+.inside {
+  padding: 24px;
+}
+.editor .modal-head,
+.editor .item {
+  justify-content: space-between;
+}
+.modal-head {
+  margin-bottom: 16px;
+}
+.studio-dialog .item,
+.editor button.item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.editor .item button,
+.editor .item code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.editor .studio-dialog .item code {
+  font: 13px var(--font-mono);
+  color: var(--muted);
+}
+.editor .studio-dialog .importer {
+  margin: 0;
+}
+.editor .exports p {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.editor .exports .fields {
+  margin: 16px 0;
+}
+.editor .exports .main {
+  width: 100%;
+  min-height: 44px;
+}
+@media (max-width: 1080px) {
+  .editor .tabs {
+    gap: 14px;
+    padding: 0 12px;
+  }
+  .editor .tabs button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .editor .save {
+    display: none;
+  }
+  .editor .transport {
+    padding: 12px 6px;
+  }
+}
+@media (max-width: 900px) {
+  .editor {
+    width: 92%;
+  }
+  .editor .projectbar {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px 0;
+  }
+  .editor .project-name {
+    flex-basis: 100%;
+  }
+  .editor .toolsbar {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .bench {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .editor .monitor,
+  .editor .controls {
+    position: static;
+    width: 100%;
+  }
+  .editor .monitor {
+    order: -1;
+  }
+  .editor .stage {
+    min-height: 160px;
+    padding: 14px;
+  }
+  .editor .divider:not(.wire *) {
+    display: none;
+  }
+  .editor .player-head {
+    height: 44px;
+  }
+  .editor .tips {
+    display: none;
+  }
+  .editor .transport {
+    padding: 6px;
+  }
+  .editor .segments {
+    padding: 0 10px 10px;
+  }
+  .editor .segments button {
+    font-size: 11px;
+    min-height: 28px;
+    padding-inline: 5px;
+  }
+  .editor .project-name input:not([type]) {
+    font-size: 16px;
+  }
+  .script,
+  .looks,
+  .timing,
+  .inside {
+    padding: 14px;
+  }
+  .editor .tabs {
+    height: 48px;
+    justify-content: space-between;
+  }
+  .editor .swatches {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .editor .toolsbar button {
+    padding: 6px;
+    gap: 4px;
+    min-width: 26px;
+    font-size: 13px;
+  }
+  .editor .toolsbar .outline {
+    margin: 0;
+  }
+  .editor .toolsbar {
+    gap: 2px;
+  }
+  .editor .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor .tabs svg {
+    display: none;
+  }
+  .film {
+    max-height: 38vh;
+  }
+  .editor .transport input {
+    margin-inline: 0;
+  }
+  .editor .transport time {
+    font-size: 10px;
+  }
+  .editor .projectbar h1 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 380px) {
+  .editor .toolsbar button:nth-child(n + 3) svg {
+    display: none;
+  }
+}
+
+.editor button.link:not(.wire *) {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  color: var(--accent);
+}
+.editor .stage .film svg {
+  max-height: none;
+}
+
+.editor .file-load {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+.editor .file-load input {
+  max-width: 100%;
+  font-size: 13px;
+}
+.editor .file-load input::file-selector-button {
+  background: var(--soft);
+  color: var(--color-ink);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.editor .to-preview {display:none}
+@media(max-width:900px){
+ .editor .to-preview{display:block;text-align:center;font-size:14px;padding:12px;color:var(--accent);border-top:1px solid var(--line)}
+ .editor .monitor{scroll-margin-top:12px}
+ .editor .save{display:block;font-size:11px;flex-shrink:0}
+ .editor .project-name{flex-basis:50%}
+ .editor .toolsbar{flex-basis:100%}
+ .editor .project-name input:not([type]){font-size:14px}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@svgwire/launch-kit",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./assets": "./src/assets.ts",
+    "./download": "./src/download.ts",
+    "./source": "./src/source.ts"
+  },
+  "dependencies": {
+    "@svgwire/core": "workspace:*",
+    "@svgwire/github": "workspace:*",
+    "@svgwire/renderer": "workspace:*",
+    "jszip": "^3.10.1"
+  }
+}

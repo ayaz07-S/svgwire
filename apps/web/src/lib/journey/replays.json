@@ -1,0 +1,59 @@
+{
+  "baseline": {
+    "status": "unchanged",
+    "steps": [
+      {
+        "id": "init",
+        "command": "exampledb init --sample",
+        "expected": "Sample database ready",
+        "passed": true,
+        "output": "Sample database ready"
+      },
+      {
+        "id": "read",
+        "command": "exampledb get sample-001",
+        "expected": "sample-001",
+        "passed": true,
+        "output": "sample-001   Ada   active"
+      }
+    ]
+  },
+  "changed": {
+    "status": "changed",
+    "steps": [
+      {
+        "id": "init",
+        "command": "exampledb init --sample",
+        "expected": "Sample database ready",
+        "passed": true,
+        "output": "Sample database ready"
+      },
+      {
+        "id": "read",
+        "command": "exampledb get sample-001",
+        "expected": "sample-001",
+        "passed": true,
+        "output": "sample-001   Ada   enabled"
+      }
+    ]
+  },
+  "removed": {
+    "status": "failed",
+    "steps": [
+      {
+        "id": "init",
+        "command": "exampledb init --sample",
+        "expected": "Sample database ready",
+        "passed": true,
+        "output": "Sample database ready"
+      },
+      {
+        "id": "read",
+        "command": "exampledb get sample-001",
+        "expected": "sample-001",
+        "passed": false,
+        "output": "Unknown command: get"
+      }
+    ]
+  }
+}

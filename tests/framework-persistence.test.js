@@ -5,7 +5,7 @@
 
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { getSessionFramework, setSessionFramework } from '../src/lib/frameworkSession.ts';
+import { getSessionFramework, setSessionFramework } from '@svgwire/converters/frameworkSession';
 
 // Mock sessionStorage for Node.js environment
 class SessionStorageMock {

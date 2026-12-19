@@ -1,0 +1,9 @@
+{
+  "name": "@svgwire/github",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./readme": "./src/readme.ts"
+  }
+}

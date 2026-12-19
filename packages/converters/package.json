@@ -1,0 +1,21 @@
+{
+  "name": "@svgwire/converters",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./frameworks": "./src/frameworks.ts",
+    "./frameworkSession": "./src/frameworkSession.ts",
+    "./utils": "./src/utils.ts",
+    "./engine/optimizer": "./src/engine/optimizer.ts",
+    "./engine/parser": "./src/engine/parser.ts",
+    "./engine/precision": "./src/engine/precision.ts",
+    "./engine/transformer": "./src/engine/transformer.ts",
+    "./templates/index": "./src/templates/index.ts",
+    "./templates/react-native": "./src/templates/react-native.ts",
+    "./templates/react": "./src/templates/react.ts",
+    "./templates/sprite": "./src/templates/sprite.ts",
+    "./templates/svelte": "./src/templates/svelte.ts",
+    "./templates/vue": "./src/templates/vue.ts"
+  }
+}

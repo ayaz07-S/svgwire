@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { JSDOM } from 'jsdom';
-import { parseSvg } from '../src/lib/engine/parser.ts';
+import { parseSvg } from '@svgwire/converters/engine/parser';
 
 const { window } = new JSDOM();
 global.DOMParser = window.DOMParser;

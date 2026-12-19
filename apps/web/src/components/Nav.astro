@@ -1,0 +1,26 @@
+---
+import Brand from "@svgwire/ui/Brand";
+import { ThemeToggle } from "@svgwire/ui/ThemeToggle";
+const links = [['Studio','/studio'],['Launch Kit', '/launch-kit'], ['Playground','/playground'],['Autopilot','/autopilot'],['README Check','/check'],['SVG tools','/svg-to-react']];
+---
+<header id="top" class="wire-header">
+ <div class="wrap bar">
+  <Brand />
+  <nav id="site-menu" aria-label="Main">{links.map(([title,href])=><a href={href} aria-current={Astro.url.pathname===href?'page':undefined}>{title}</a>)}</nav>
+  <div class="tools"><a href="https://github.com/ayaz07-S/svgwire" class="external">GitHub ↗</a><ThemeToggle client:load />
+  <button id="menu-control" aria-expanded="false" aria-controls="site-menu">Menu</button></div>
+ </div>
+</header>
+<script>
+ const button=document.getElementById('menu-control')!;
+ const nav=document.getElementById('site-menu')!;
+ function toggle(open:boolean){
+   nav.classList.toggle('expanded',open);
+   button.setAttribute('aria-expanded',String(open));
+   button.textContent=open?'Close':'Menu';
+ }
+ button.onclick=()=>toggle(!nav.classList.contains('expanded'));
+ nav.onclick=()=>toggle(false);
+ document.addEventListener('click',e=>{if(e.target instanceof Element&&!e.target.closest('.wire-header'))toggle(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('expanded')){toggle(false);button.focus()}});
+</script>

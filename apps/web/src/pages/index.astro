@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Hero } from '../components/wire/Hero';
+import { Studio } from '../components/wire/Studio';
+import { Playground, Autopilot } from '../components/wire/Experience';
+---
+<BaseLayout title="SVGWire — Interactive developer demos and Quickstarts" description="Turn a public README into an animated terminal demo, try a guided Quickstart and explore release checks.">
+ <script is:inline>
+   if (location.hash === '#converter') location.replace('/svg-to-react');
+ </script>
+ <div class="wire">
+  <Hero client:load />
+  <section class="band">
+   <div class="wrap">
+    <div class="spread"><div><small>01 / Studio</small><h2>From command to demo.</h2></div><a href="/studio">Open Studio ↗</a></div>
+    <p>Edit any line to update the preview, then download the SVG or <a href="/docs#examples">choose another example</a>.</p>
+    <Studio client:visible />
+   </div>
+  </section>
+  <section class="band">
+   <div class="wrap duo">
+    <div><small>02 / Playground</small><h2>Let people try it.</h2><p>Choose a query and explore the sample database before installing a thing.</p><a href="/playground">Open Playground ↗</a></div>
+    <Playground client:visible />
+   </div>
+  </section>
+  <section class="band">
+   <div class="wrap duo">
+    <div><small>03 / Autopilot</small><h2>See what broke between releases.</h2><p>Compare the same Quickstart across three local test runs. A failed command leaves the last working demo intact.</p><a href="/autopilot">Explore test results ↗</a></div>
+    <Autopilot client:visible />
+   </div>
+  </section>
+  <section class="band">
+   <div class="wrap spread">
+    <div><small>Free to use</small><h2>Start with your README.</h2><p>Create a banner, social preview and terminal demo from one GitHub repository.</p></div>
+    <div class="actions"><a class="primary" href="/launch-kit">Build a launch kit ↗</a><a class="secondary" href="/check">Check a README</a></div>
+   </div>
+  </section>
+ </div>
+</BaseLayout>
