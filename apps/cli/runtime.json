@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "runner": "node-version",
+  "environment": "node",
+  "steps": [
+    { "id": "version", "argv": ["node", "--version"], "publicOutputs": ["v24.11.0"] }
+  ]
+}

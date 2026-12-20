@@ -1,0 +1,13 @@
+{
+  "name": "@svgwire/quickstart",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./model": "./src/model.ts",
+    "./player": "./src/player.ts"
+  },
+  "dependencies": {
+    "@svgwire/core": "workspace:*"
+  }
+}

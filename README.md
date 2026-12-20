@@ -4,6 +4,7 @@ Build animated terminal demos from a public README, explore simulated developer 
 
 ## Interactive tools
 
+- **/quickstart** creates branching terminal simulations from transcripts or Studio scenes. Save editable JSON or portable HTML. Player links include the tutorial in the URL fragment.
 - **/studio** edits local projects with a scrubber, themes and annotations. Export SVG, PNG, GIF, HTML, JSON or browser-supported WebM and MP4. Copy Markdown or an HTML image tag for SVG files. Drafts are saved in local storage. Do not paste secrets into the editor.
 - **/check** finds shell examples and optionally checks relative paths against a public GitHub file list.
 - **/playground** runs a scripted tutorial. The browser never executes imported shell commands.
@@ -83,6 +84,16 @@ SVGWire is built with:
 **Batch Mode**: Drag and drop an entire folder of SVGs. The application recursively processes all files and generates a single `.zip` file with converted components.
 **Sprite Mode**: Process multiple SVGs into a single `sprite.svg`, complete with a TypeScript union file (`icon-names.ts`) and a framework-specific `<Icon>` wrapper.
 
+## Check your Node runtime
+
+<!-- svgwire:quickstart id="runtime" -->
+```bash
+node --version
+```
+<!-- /svgwire:quickstart -->
+
+See [approved project checks](apps/cli/README.md#project-verification) for a walkthrough of the review and verification process.
+
 ## Local Development
 
 Run commands from the repository root with Node 24 and pnpm 10.28.2. With Corepack installed, run `corepack enable` once.
@@ -98,10 +109,26 @@ Commands for developing locally:
 | `pnpm test`    | After building, runs the local Node.js test suite             |
 | `pnpm run deploy`  | Builds and deploys to Cloudflare Workers      |
 
+## Quickstart CLI
+
+Use Node 24 and run `pnpm install --frozen-lockfile` in this checkout. The CLI is a local workspace tool. No npm publication, cloud account or API token is required.
+
+```sh
+pnpm svgwire init
+pnpm svgwire preview
+pnpm svgwire export
+pnpm svgwire check --readme README.md
+pnpm svgwire verify --approve exampledb --readme README.md
+```
+
+Open the preview file URL in your browser. See [CLI guide](apps/cli/README.md) for authoring, CI exit codes, exports and reviewing a changed release.
+
 ## Project Structure
 
 ```text
+apps/cli/              Local Journey CLI and approved ExampleDB rehearsal
 apps/web/              Astro site, routes, public assets and styles
+packages/quickstart/   Interactive tutorial model and standalone player
 packages/core/         Project schema, validation, themes and examples
 packages/renderer/     Terminal layout, SVG and media exports
 packages/studio/       React editor, player and import controls

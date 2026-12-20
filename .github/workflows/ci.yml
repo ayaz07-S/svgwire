@@ -16,3 +16,4 @@ jobs:
       - run: pnpm build
       - run: pnpm test
       - run: pnpm rehearse
+      - run: pnpm svgwire check apps/cli/src/example.yaml --readme README.md

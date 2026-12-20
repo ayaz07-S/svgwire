@@ -12,6 +12,7 @@
     "@svgwire/core": "workspace:*",
     "@svgwire/github": "workspace:*",
     "@svgwire/renderer": "workspace:*",
-    "jszip": "^3.10.1"
+    "jszip": "^3.10.1",
+    "@svgwire/quickstart": "workspace:*"
   }
 }

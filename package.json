@@ -8,7 +8,7 @@
   },
   "packageManager": "pnpm@10.28.2",
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "pnpm --filter @svgwire/web dev",
     "build": "turbo run build",
     "check": "turbo run check",
     "preview": "pnpm --filter @svgwire/web preview",
@@ -16,7 +16,8 @@
     "test": "node --experimental-strip-types --test \"tests/*.test.js\"",
     "rehearse": "node --experimental-strip-types scripts/rehearse.mjs",
     "test:browser": "node scripts/browser-check.mjs",
-    "deploy": "pnpm build && wrangler deploy"
+    "deploy": "pnpm build && wrangler deploy",
+    "svgwire": "node --experimental-strip-types apps/cli/src/main.mjs"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",
@@ -29,6 +30,7 @@
     "@svgwire/github": "workspace:*",
     "@svgwire/studio": "workspace:*",
     "@svgwire/ui": "workspace:*",
-    "@svgwire/launch-kit": "workspace:*"
+    "@svgwire/launch-kit": "workspace:*",
+    "@svgwire/quickstart": "workspace:*"
   }
 }

@@ -20,6 +20,9 @@ importers:
       '@svgwire/launch-kit':
         specifier: workspace:*
         version: link:packages/launch-kit
+      '@svgwire/quickstart':
+        specifier: workspace:*
+        version: link:packages/quickstart
       '@svgwire/renderer':
         specifier: workspace:*
         version: link:packages/renderer
@@ -41,6 +44,21 @@ importers:
       wrangler:
         specifier: ^4.129.0
         version: 4.176.0
+
+  apps/cli:
+    dependencies:
+      '@svgwire/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@svgwire/quickstart':
+        specifier: workspace:*
+        version: link:../../packages/quickstart
+      '@svgwire/renderer':
+        specifier: workspace:*
+        version: link:../../packages/renderer
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@26.6.12)
 
   apps/web:
     dependencies:
@@ -71,6 +89,9 @@ importers:
       '@svgwire/launch-kit':
         specifier: workspace:*
         version: link:../../packages/launch-kit
+      '@svgwire/quickstart':
+        specifier: workspace:*
+        version: link:../../packages/quickstart
       '@svgwire/renderer':
         specifier: workspace:*
         version: link:../../packages/renderer
@@ -120,7 +141,11 @@ importers:
 
   packages/converters: {}
 
-  packages/core: {}
+  packages/core:
+    dependencies:
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
 
   packages/github: {}
 
@@ -132,12 +157,21 @@ importers:
       '@svgwire/github':
         specifier: workspace:*
         version: link:../github
+      '@svgwire/quickstart':
+        specifier: workspace:*
+        version: link:../quickstart
       '@svgwire/renderer':
         specifier: workspace:*
         version: link:../renderer
       jszip:
         specifier: ^3.10.1
         version: 3.10.2
+
+  packages/quickstart:
+    dependencies:
+      '@svgwire/core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/renderer:
     dependencies:
@@ -5371,7 +5405,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 26.6.12
-    optional: true
 
   shiki@4.6.1:
     dependencies:

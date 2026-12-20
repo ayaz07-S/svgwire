@@ -32,7 +32,8 @@
     "@svgwire/github": "workspace:*",
     "@svgwire/studio": "workspace:*",
     "@svgwire/ui": "workspace:*",
-    "@svgwire/launch-kit": "workspace:*"
+    "@svgwire/launch-kit": "workspace:*",
+    "@svgwire/quickstart": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19",

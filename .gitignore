@@ -56,3 +56,6 @@ SVGWire_PRD_FINAL_*.md
 .claude/settings.local.json
 .pnpm-store/
 
+
+# Local SVGWire previews and generated assets
+svgwire-out/

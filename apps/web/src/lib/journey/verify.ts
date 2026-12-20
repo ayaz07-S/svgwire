@@ -1,3 +1,4 @@
+import { compareBlock } from '@svgwire/core/blocks';
 import { sample, render, type Scene } from '@svgwire/renderer/scene';
 
 export const journey = {
@@ -30,22 +31,8 @@ export function rehearse(run: (command: string) => Result) {
   return { status: svg === render(sample) ? 'unchanged' : 'changed', steps, svg, markdown } as const;
 }
 
-const open = '<!-- svgwire:quickstart id="first-record" -->';
-const close = '<!-- /svgwire:quickstart -->';
-
 export function propose(readme: string, approvedSvg: string, run: ReturnType<typeof rehearse>) {
   if (run.status === 'failed') return null;
-  const start = readme.indexOf(open),
-    end = readme.indexOf(close);
-  if (
-    start < 0 ||
-    end < start ||
-    readme.match(/<!-- svgwire:quickstart/g)?.length !== 1 ||
-    readme.indexOf(close) !== readme.lastIndexOf(close)
-  )
-    throw Error('Expected one first-record block');
-  const newline = readme.includes('\r\n') ? '\r\n' : '\n';
-  const content = run.markdown.split('\n').join(newline);
-  const next = readme.slice(0, start + open.length) + newline + content + newline + readme.slice(end);
+  const { candidate: next } = compareBlock(readme, journey.id, run.markdown);
   return next === readme && run.svg === approvedSvg ? null : { readme: next, svg: run.svg };
 }

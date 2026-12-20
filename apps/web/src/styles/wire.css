@@ -378,6 +378,21 @@ button:enabled {
   margin: 30px 0;
   overflow-wrap: anywhere;
 }
+.wire .importer .file-load {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 20px;
+}
+.wire .importer .file-load input { max-width: 100%; }
+.wire .importer .file-load input::file-selector-button {
+  border: 1px solid var(--line);
+  margin-right: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
 .importer textarea {
   min-height: 108px;
   resize: vertical;
@@ -471,6 +486,11 @@ button:enabled {
 }
 .wire :is(.actions, .timeline, .experience, .studio > div) {
   min-width: 0;
+}
+@media (min-width:961px) and (max-width:1150px) {
+  .bar {gap:18px}
+  .bar nav, .bar .tools {gap:14px;font-size:14px;white-space:nowrap}
+  .bar .external {display:none}
 }
 @media (max-width: 960px) {
   .bar {
@@ -602,3 +622,5 @@ button:enabled {
     transition: none !important;
   }
 }
+
+.experience label.secondary:focus-within {outline:2px solid var(--color-link);outline-offset:3px}

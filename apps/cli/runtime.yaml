@@ -1,0 +1,12 @@
+version: 1
+id: runtime
+title: Check the Node.js version
+owner: svgwire
+environment: node
+success_step: version
+destinations: [svg, html, json, markdown]
+steps:
+  - id: version
+    command: node --version
+    expect: {exit_code: 0, output_contains: v24.}
+    output: v24.11.0

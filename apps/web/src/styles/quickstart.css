@@ -1,0 +1,375 @@
+.qb {
+  width: min(1520px, 94%);
+  margin: 32px auto 68px;
+  --edge: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+  font:
+    15px/1.45 'IBM Plex Sans',
+    sans-serif;
+}
+.qb * {
+  min-width: 0;
+}
+.qb h1 {
+  font-weight: 500;
+  font-size: clamp(26px, 2.3vw, 36px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+.qb h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+.qb small {
+  font: 12px var(--font-mono);
+  color: var(--color-mute);
+}
+.qb p {
+  margin: 6px 0 0;
+  color: var(--color-mute);
+}
+.qb button,
+.qb input,
+.qb textarea,
+.qb select {
+  font: inherit;
+  min-height: 38px;
+  padding: 7px 11px;
+  border-radius: 4px;
+  background: var(--color-canvas);
+  border: var(--edge);
+  color: inherit;
+}
+.qb button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+}
+.qb button:hover:enabled {
+  border-color: var(--color-link);
+  color: var(--color-link);
+}
+.qb button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.qb svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.qb .qprimary {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  border-color: transparent;
+}
+.qb .qprimary:hover:enabled {
+  background: var(--color-link);
+  color: var(--color-on-primary);
+}
+.qrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.qbar,
+.qhead {
+  justify-content: space-between;
+}
+.qproject {
+  gap: 16px;
+  margin: 24px 0 18px;
+  align-items: end;
+}
+.qproject small {
+  padding-bottom: 10px;
+  margin-left: auto;
+}
+.qproject label:first-child {
+  width: min(400px, 50%);
+}
+.qproject label:nth-child(2) {
+  width: 170px;
+}
+.qb label {
+  display: block;
+  color: var(--color-body);
+  font-size: 14px;
+  font-weight: 500;
+}
+.qb input,
+.qb textarea,
+.qb select {
+  display: block;
+  width: 100%;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.qb textarea {
+  resize: vertical;
+}
+.qb .qcode,
+.qb dialog textarea {
+  font: 14px/1.55 var(--font-mono);
+}
+.qgrid {
+  display: grid;
+  grid-template-columns: minmax(190px, 18%) minmax(325px, 34%) 1fr;
+  border: var(--edge);
+  background: var(--color-canvas);
+}
+.qgrid > section,
+.qgrid > aside {
+  padding: 16px 20px 22px;
+}
+.qgrid > section {
+  border-left: var(--edge);
+}
+.qhead {
+  min-height: 40px;
+  margin-bottom: 15px;
+}
+.qsteps {
+  max-height: 540px;
+  overflow: auto;
+}
+.qsteps button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  align-items: baseline;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 0;
+  gap: 12px;
+  border-top: var(--edge);
+  overflow-wrap: anywhere;
+}
+.qsteps button span {
+  font: 13px var(--font-mono);
+  color: var(--color-mute);
+}
+.qsteps button[aria-current] span {
+  color: var(--color-link);
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+}
+.qsteps small {
+  display: block;
+  margin-top: 6px;
+}
+.qb .qadd {
+  width: 100%;
+  margin-top: 12px;
+}
+.qb .qtools {
+  gap: 1px;
+}
+.qtools button {
+  border: 0;
+  padding: 8px;
+}
+.qedit > label,
+.qedit > .qrow {
+  margin-top: 12px;
+}
+.qedit .qrow {
+  align-items: end;
+}
+.qedit .qrow label {
+  flex: 1;
+}
+.qtabs {
+  border-bottom: var(--edge);
+  gap: 14px;
+}
+.qtabs button {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+  background: none;
+}
+.qtabs button[aria-pressed='true'] {
+  color: var(--color-link);
+  border-color: currentColor;
+}
+.qb .qpreview {
+  background: var(--color-canvas-soft);
+}
+.qpreview iframe {
+  display: block;
+  width: 100%;
+  border: var(--edge);
+  height: 505px;
+  border-radius: 6px;
+}
+.qpreview p {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.qb dialog {
+  margin: auto;
+  padding: 24px;
+  width: min(520px, 94%);
+  color: inherit;
+  background: var(--color-canvas-soft);
+  border: var(--edge);
+  border-radius: 8px;
+}
+.qb dialog::backdrop {
+  background: #040b08aa;
+}
+.qb dialog > * + * {
+  margin-top: 16px;
+}
+.qb dialog a {
+  color: var(--color-link);
+}
+.qb dialog hr {
+  border-color: var(--color-hairline);
+}
+@media (max-width: 1100px) {
+  .qgrid {
+    grid-template-columns: 45% 55%;
+  }
+  .qgrid > aside {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: var(--edge);
+    padding: 10px 16px;
+  }
+  .qgrid aside .qhead {
+    margin: 0;
+  }
+  .qgrid .qedit {
+    border: 0;
+  }
+  .qsteps {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+  }
+  .qsteps button {
+    border: 0;
+    flex: none;
+    width: auto;
+    max-width: 215px;
+    gap: 6px;
+    padding: 8px 0;
+  }
+  .qsteps small,
+  .qgrid aside .qhead small {
+    display: none;
+  }
+  .qb .qadd {
+    margin: 0;
+    width: auto;
+  }
+}
+@media (max-width: 760px) {
+  .qb {
+    margin-top: 22px;
+  }
+  .qb .qbar > .qrow {
+    gap: 6px;
+  }
+  .qbar button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .qbar button svg {
+    display: none;
+  }
+  .qproject {
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .qproject label:nth-child(2) {
+    flex: 1;
+  }
+  .qproject small {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+  .qgrid {
+    display: block;
+  }
+  .qgrid > section {
+    border: 0;
+    padding: 12px;
+  }
+  .qgrid > aside {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .qsteps {
+    order: 3;
+    flex: 0 0 100%;
+    max-height: 85px;
+  }
+  .qgrid .qpreview {
+    border-top: var(--edge);
+  }
+  .qpreview iframe {
+    height: 550px;
+  }
+  .qhead {
+    margin-bottom: 10px;
+  }
+  .qb .qhead button {
+    font-size: 13px;
+  }
+  .qb input,
+  .qb textarea,
+  .qb select {
+    font-size: 16px;
+  }
+}
+
+.qmobile {
+  display: none;
+}
+.qsteps {
+  position: relative;
+}
+@media (max-width: 760px) {
+  .qmobile {
+    display: flex;
+    margin: 8px 0 12px;
+  }
+  .qgrid[data-preview='false'] .qpreview,
+  .qgrid[data-preview='true'] .qedit,
+  .qgrid[data-preview='true'] aside {
+    display: none;
+  }
+  .qsteps button {
+    white-space: normal;
+    width: 180px;
+    max-width: none;
+  }
+  .qsteps button div {
+    white-space: normal;
+  }
+  .qsteps button span {
+    flex-shrink: 0;
+  }
+  .qb button {
+    min-height: 42px;
+  }
+}

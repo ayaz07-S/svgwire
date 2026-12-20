@@ -24,7 +24,19 @@ import { render } from '@svgwire/renderer/scene';
         <p>For a matching set of graphics, open <a href="/launch-kit">Launch Kit</a>, enter a public repository or paste a README, and review each selected file. Use Edit in Studio to refine timing and export video. Apply changes to return to your kit.</p>
         <p>Studio saves projects in this browser. To keep a backup, export Project JSON. Choose <strong>Import</strong> and open the saved file to resume.</p>
       </li>
+      <li>
+        <h2>Create an interactive tutorial</h2>
+        <p>Choose <strong>Build interactive Quickstart</strong> in Studio’s export menu, or <a href="/quickstart">start with a sample</a>. Add a choice for each path and select where it leads. Try every path before sharing.</p>
+        <p>Save JSON to edit again. Share a player link, copy the docs embed or download standalone HTML. For GitHub, commit the preview SVG next to your README and paste the linked Markdown. The shared link contains all your tutorial text. Remove secrets first.</p>
+      </li>
     </ol>
+    <section id="cli">
+      <small>Local CLI</small>
+      <h2>Keep a Quickstart in your repository.</h2>
+      <p>With Node 24 and pnpm installed, run these commands in a <a href="https://github.com/ayaz07-S/svgwire">SVGWire checkout</a>.</p>
+      <pre><code>{['pnpm install --frozen-lockfile','pnpm svgwire init','pnpm svgwire preview','pnpm svgwire export'].join('\n')}</code></pre>
+      <p>Open the printed file link to try the simulation offline. Import <code>svgwire.yaml</code> in Studio to edit its scene. Use <a href="/check">README Check</a> to compare the documented commands with your Journey. Use <a href="/autopilot">Autopilot</a> to inspect an approved CLI verification report.</p>
+    </section>
     <section id="examples">
       <small>Examples</small>
       <h2>Choose a starting point.</h2>
@@ -47,6 +59,8 @@ import { render } from '@svgwire/renderer/scene';
   .steps h2::before {counter-increment: step; content: '0' counter(step) ' / '; font: 14px var(--font-mono); color: var(--accent);}
   .steps p {grid-column: 2; margin: 0;}
   .steps code {color: var(--color-ink);}
+  #cli {margin: 48px 0; max-width: 780px;}
+  #cli pre {padding: 20px; overflow: auto; background: var(--color-canvas); border: 1px solid var(--line); margin-block: 18px;}
   #examples {scroll-margin-top: 32px;}
   .gallery {display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;}
   .gallery img {width: 100%; aspect-ratio: 760 / 210; object-fit: contain; background: var(--color-canvas); margin-bottom: 14px; border: 1px solid var(--line);}

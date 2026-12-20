@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { sample, validate, terminal, type Scene } from '@svgwire/renderer/scene';
+import { compareBlock, markdown } from '@svgwire/core/blocks';
 import { analyze, readRepo, checkReferences } from '@svgwire/github/readme';
 export function Importer({
   check = false,
@@ -14,6 +15,15 @@ export function Importer({
   const [text, setText] = useState(''),
     [repo, setRepo] = useState(initialRepo),
     [source, setSource] = useState('');
+  const [reference, setReference] = useState<{ id: string; block: string }>();
+  const comparison = useMemo(() => {
+    if (!check || !reference || !text) return;
+    try {
+      return compareBlock(text, reference.id, reference.block);
+    } catch (e) {
+      return e instanceof Error ? e.message : 'Invalid Quickstart markers.';
+    }
+  }, [check, reference, text]);
   const [file, setFile] = useState<Awaited<ReturnType<typeof readRepo>>>();
   const [checks, setChecks] = useState<string[]>([]);
 
@@ -33,6 +43,19 @@ export function Importer({
       }
     } catch (e) {
       setError((e as Error).message);
+    }
+  }
+  async function openProject(source: string) {
+    try {
+      const { parseProject } = await import('@svgwire/core/authoring');
+      const project = parseProject(source);
+      if (check) {
+        if (!project.journey) throw Error('Choose a version 1 Journey with a block ID.');
+        setReference({ id: project.journey.id, block: markdown(project.scene) });
+        setError('');
+      } else useScene(project.scene);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Invalid project.');
     }
   }
   async function load(input: string) {
@@ -84,33 +107,33 @@ export function Importer({
         Public imports contact GitHub. Studio saves drafts locally in this browser. Commands never run
         here.
       </p>
-      {!check && (
-        <label className="file-load">
-          Open a saved project
-          <input
-            type="file"
-            accept=".json,application/json"
-            onChange={async (e) => {
-              const file = e.currentTarget.files?.[0];
-              if (!file) return;
-              if (file.size > 524288) {
-                setError('Choose a scene JSON smaller than 512 KiB.');
-                return;
-              }
-              try {
-                useScene(JSON.parse(await file.text()));
-              } catch {
-                setError('Choose a valid SVGWire JSON project.');
-              }
-            }}
-          />
-        </label>
-      )}
+      <label className="file-load">
+        {check ? 'Compare with a Journey file (optional)' : 'Open project JSON or YAML'}
+        <input
+          type="file"
+          accept=".json,.yaml,.yml,application/json"
+          onChange={async (e) => {
+            const file = e.currentTarget.files?.[0];
+            e.currentTarget.value = '';
+            setReference(undefined);
+            if (!file) return;
+            if (file.size > 524288) {
+              setError('Choose a project smaller than 512 KiB.');
+              return;
+            }
+            try {
+              await openProject(await file.text());
+            } catch {
+              setError('Could not read the project file.');
+            }
+          }}
+        />
+      </label>
       <textarea
         aria-label="Paste README or terminal text"
         maxLength={524288}
         disabled={busy}
-        placeholder={check ? 'Paste a README here…' : 'Paste terminal text, a README or scene JSON…'}
+        placeholder={check ? 'Paste a README here…' : 'Paste terminal text, a README, JSON or YAML…'}
         value={text}
         onChange={(e) => {
           setText(e.target.value);
@@ -120,6 +143,32 @@ export function Importer({
           setError('');
         }}
       />
+      {reference && (
+        <div className="example">
+          <strong>Journey · {reference.id}</strong>
+          <p role="status">
+            {!comparison
+              ? 'Import or paste the README to compare commands.'
+              : typeof comparison === 'string'
+                ? comparison
+                : (comparison.matches ? 'Commands match' : 'Commands differ') +
+                  ' at line ' +
+                  comparison.line +
+                  '. No commands ran.'}
+          </p>
+          {comparison && typeof comparison !== 'string' && !comparison.matches && (
+            <>
+              <strong>Expected block</strong>
+              <pre>{comparison.expected}</pre>
+              <strong>README block</strong>
+              <pre>{comparison.actual}</pre>
+            </>
+          )}
+          <button className="secondary" onClick={() => setReference(undefined)}>
+            Clear comparison
+          </button>
+        </div>
+      )}
       {source && <p>{source}</p>}
       {error && <p role="alert">{error}</p>}
       {text && (
@@ -163,17 +212,8 @@ export function Importer({
               >
                 Use as transcript
               </button>
-              <button
-                className="secondary"
-                onClick={() => {
-                  try {
-                    useScene(JSON.parse(text));
-                  } catch {
-                    setError('Invalid scene JSON.');
-                  }
-                }}
-              >
-                Load scene JSON
+              <button className="secondary" onClick={() => openProject(text)}>
+                Load JSON or YAML
               </button>
             </div>
           )}

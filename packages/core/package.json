@@ -6,6 +6,11 @@
   "exports": {
     "./design": "./src/design.ts",
     "./examples": "./src/examples.ts",
-    "./scene": "./src/scene.ts"
+    "./scene": "./src/scene.ts",
+    "./authoring": "./src/authoring.ts",
+    "./blocks": "./src/blocks.ts"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
   }
 }

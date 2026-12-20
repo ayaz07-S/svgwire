@@ -1,5 +1,5 @@
 import JSZip from 'jszip';
-import { asset, getScene, titles, type Asset, type Kit } from './assets.ts';
+import { asset, getScene, guide, titles, type Asset, type Kit } from './assets.ts';
 import { download } from '@svgwire/renderer/scene';
 
 async function png(svg: string) {
@@ -77,7 +77,7 @@ export async function bundle(k: Kit, selection: Asset[]) {
       add(
         'source/' + id + '.json',
         id,
-        JSON.stringify(getScene(k, id === 'walkthrough' ? 'demo' : id, id), null, 2),
+        JSON.stringify(id === 'walkthrough' ? guide(k) : getScene(k, id), null, 2),
       );
     instructions.push(
       '## ' + titles[id],
@@ -86,7 +86,7 @@ export async function bundle(k: Kit, selection: Asset[]) {
         : id === 'social'
           ? 'Upload social.png as the GitHub social preview.'
           : id === 'walkthrough'
-            ? '<iframe src="./walkthrough.html" title="Scripted walkthrough" sandbox="allow-scripts"></iframe>'
+            ? '<iframe src="./walkthrough.html" title="Scripted walkthrough" width="100%" height="560" sandbox="allow-scripts"></iframe>'
             : '![' + titles[id] + '](./' + name + ')',
       '',
     );

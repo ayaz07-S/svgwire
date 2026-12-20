@@ -51,6 +51,7 @@ try {
       '',
       'studio',
       'check',
+      'quickstart',
       'playground',
       'autopilot',
       'svg-to-react',
@@ -60,6 +61,24 @@ try {
       if (slug) await go(slug);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1))
         errors.push('overflow ' + slug + ' ' + width);
+      if (slug === 'quickstart') {
+        if (width === 390) await click('Preview tutorial');
+        const preview = page.frameLocator('iframe[title="Quickstart preview"]');
+        const press = name => preview.getByRole('button', { name, exact: true }).press('Enter');
+        for (const path of ['Vue', 'React']) {
+          await press(path);
+          await press('Run simulation');
+          await press('Continue →');
+          await preview.getByText('Explore the ' + path + ' starter').waitFor();
+          await press('Run simulation');
+          await preview.getByText('Simulation complete').waitFor();
+          await press('Replay');
+        }
+        await click('Share & export');
+        const link = await page.getByLabel('Player link').inputValue();
+        await page.goto(link);
+        await page.frameLocator('iframe').getByRole('button', { name: 'Run simulation' }).waitFor();
+      }
       if (slug === 'studio') await page.screenshot({ path: '.taste-skill/studio' + width + '.png' });
     }
   }
@@ -78,7 +97,26 @@ try {
       await click('Run simulation');
       await click('Reset');
     }
+    await go('check');
+    await page.locator('input[type="file"]').setInputFiles('apps/cli/src/example.yaml');
+    const readme = await (await import('node:fs/promises')).readFile('README.md', 'utf8');
+    const input = page.getByLabel('Paste README or terminal text');
+    await input.fill(readme);
+    await page.getByText('Commands match at line', { exact: false }).waitFor();
+    await input.fill(readme.replace('exampledb get sample-001', 'exampledb old'));
+    await page.getByText('Commands differ at line', { exact: false }).waitFor();
     await go('autopilot');
+    const upload = page.getByLabel('Open CLI report');
+    await upload.setInputFiles('apps/cli/runtime.json');
+    await page.getByRole('alert').waitFor();
+    const sampleRun = {
+      project:'runtime',source:'sample',status:'passed',
+      evidence:{version:1,owner:'svgwire',environment:'node',runner:'node-version',artifact:'sample',approval:'sample'},
+      steps:[{id:'version',elapsedMs:12,status:'passed',exit:0}]
+    };
+    await upload.setInputFiles({name:'report.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(sampleRun))});
+    await page.getByText('Imported report · runtime · passed').waitFor();
+    await click('Close report');
     await click('New output');
     await page.getByText('Previous output:', { exact: false }).waitFor();
     await go('');
@@ -111,6 +149,11 @@ try {
     const [file] = await Promise.all([page.waitForEvent('download'), click('Download Animated SVG')]);
     assert.equal(file.suggestedFilename(), 'demo.svg');
     await page.context().setOffline(false);
+    await page.keyboard.press('Escape');
+    await click('Import');
+    await page.locator('dialog input[type="file"]').setInputFiles('apps/cli/src/example.yaml');
+    await page.locator('dialog').waitFor({state:'hidden'});
+    assert.equal(await first.inputValue(),'exampledb init --sample');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await go('studio');
     await page.getByRole('button', { name: 'Play', exact: true }).waitFor();

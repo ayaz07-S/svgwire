@@ -293,7 +293,28 @@ export function LaunchKit() {
                   {options}
                 </select>
               </label>
-              {clip && (
+              {active === 'walkthrough' && (
+                <button
+                  disabled={!valid}
+                  onClick={() => {
+                    try {
+                      sessionStorage.setItem(
+                        'wire-quickstart-scene',
+                        JSON.stringify({ ...getScene(k, 'demo', 'walkthrough'), title: k.name }),
+                      );
+                      const tab = window.open('/quickstart?scene', '_blank');
+                      if (!tab) warn('Allow popups to open the builder in a new tab.');
+                      else tab.opener = null;
+                      sessionStorage.removeItem('wire-quickstart-scene');
+                    } catch {
+                      warn('Could not open builder. Import walkthrough.json from the ZIP instead.');
+                    }
+                  }}
+                >
+                  Customize in Quickstart ↗
+                </button>
+              )}
+              {clip && active !== 'walkthrough' && (
                 <button disabled={!valid} onClick={edit}>
                   Edit in Studio ↗
                 </button>

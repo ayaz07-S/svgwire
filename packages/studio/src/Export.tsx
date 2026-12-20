@@ -151,6 +151,20 @@ export function Export({ scene }: { scene: Scene }) {
           </button>
         </>
       )}
+      <button
+        type="button"
+        className="outline"
+        onClick={() => {
+          try {
+            sessionStorage.setItem('wire-quickstart-scene', JSON.stringify(scene));
+            location.assign('/quickstart?scene');
+          } catch {
+            setMessage('Allow tab storage or import Project JSON in Quickstart Builder.');
+          }
+        }}
+      >
+        Build interactive Quickstart →
+      </button>
       <p role="status">{message}</p>
     </div>
   );

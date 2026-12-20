@@ -1,0 +1,19 @@
+version: 1
+id: first-record
+title: First record
+owner: developer-experience
+environment: exampledb
+theme: midnight
+speed: 28
+success_step: read
+destinations: [svg, static, png, html, markdown, json]
+steps:
+  - id: init
+    command: exampledb init --sample
+    expect: { exit_code: 0, output_contains: Sample database ready }
+    output: Sample database ready
+    style: ok
+  - id: read
+    command: exampledb get sample-001
+    expect: { exit_code: 0, output_contains: sample-001 }
+    output: sample-001   Ada   active

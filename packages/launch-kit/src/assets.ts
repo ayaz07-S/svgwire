@@ -1,3 +1,5 @@
+import { fromScene } from '@svgwire/quickstart/model';
+import { player } from '@svgwire/quickstart/player';
 import { themes, fonts } from '@svgwire/core/design';
 import { render, strip, type Scene } from '@svgwire/renderer/scene';
 import { inspect, toScene, type Source } from './source.ts';
@@ -203,16 +205,13 @@ export function report(k: Kit) {
     ...e.links.map((x, i) => (s.status[i] || 'Unknown') + ' · ' + x.path + ' · ' + line(x.line)),
   ].join('\n');
 }
+export function guide(k: Kit) {
+  const project = fromScene(getScene(k, 'demo', 'walkthrough'));
+  project.title = k.name || project.title;
+  return project;
+}
 export function walkthrough(k: Kit) {
-  const { bg, fg, accent } = palette(k, 'walkthrough');
-  const steps = k.scenes.demo.lines.filter((l) => l.type !== 'pause');
-  const panels = steps
-    .map(
-      (l, i) =>
-        `<section ${i ? 'hidden' : ''}><small>Step ${i + 1} of ${steps.length} · ${esc(l.type)}</small><pre>${esc(l.text)}${l.type === 'progress' ? '%' : ''}</pre></section>`,
-    )
-    .join('');
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(k.name)} walkthrough</title><style>body{background:${bg};color:${fg};font:16px ${fonts[k.font]};margin:5%}small,h1{color:${accent}}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:1.3rem}button{background:none;color:inherit;border:1px solid;padding:10px 16px;cursor:pointer}button:disabled{opacity:.45}</style><h1>${esc(k.name)}</h1><p>Scripted walkthrough · No commands run</p><main aria-live="polite">${panels}</main><button id="back">Back</button> <button id="next">Next</button><script>const list=document.querySelectorAll('section'),next=document.querySelector('#next'),back=document.querySelector('#back');let i=0;function show(n){list[i].hidden=true;i=n;list[i].hidden=false;back.disabled=!i;next.textContent=i===list.length-1?'Replay':'Next'}back.onclick=()=>show(i-1);next.onclick=()=>show((i+1)%list.length);show(0)</script></html>`;
+  return player(guide(k), 0, palette(k, 'walkthrough').accent, k.font);
 }
 export function asset(k: Kit, id: Asset) {
   if (!available(k, id)) throw Error('Add content for ' + titles[id]);
